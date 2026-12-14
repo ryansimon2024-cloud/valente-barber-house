@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valente Barber House | Barbearia Visagista & Hora Marcada</title>
+  <meta name="description" content="Valente Barber House — Cortes sob medida com visagismo, barba terapia na toalha quente e atendimento 100% com hora marcada. Agende em 30 segundos pelo WhatsApp." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial) + Plus Jakarta Sans (UI Moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração Personalizada do Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            graphite: '#131317',
+            graphiteLight: '#1B1B21',
+            borderSubtle: '#24242B',
+            bronze: '#C88A4B',
+            bronzeHover: '#E0A362',
+            offwhite: '#F4F1EA',
+            warmgray: '#9E9A92',
+            whatsapp: '#25D366',
+            whatsappDark: '#1FAF54',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            bronze: '0 10px 40px -10px rgba(200, 138, 75, 0.25)',
+            card: '0 20px 50px -20px rgba(0, 0, 0, 0.7)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base e micro-interações refinadas */
+    body {
+      background-color: #0A0A0C;
+      color: #F4F1EA;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #24242B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C88A4B;
+    }
+
+    /* Animações suaves de entrada (Intersection Observer) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efeito sutil de brilho radial no fundo */
+    .hero-glow {
+      background: radial-gradient(circle at 75% 30%, rgba(200, 138, 75, 0.14) 0%, rgba(10, 10, 12, 0) 55%);
+    }
+
+    /* Glassmorphism da Navbar */
+    .glass-nav {
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Input date icon escuro no Chrome/Safari */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8) sepia(0.3) saturate(2) hue-rotate(350deg);
+      cursor: pointer;
+    }
+
+    /* Accordion transição suave */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: #C88A4B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze selection:text-obsidian">
+
+  <!-- ==================== 1. NAVBAR FIXA (GLASSMORPHISM) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-borderSubtle/70 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Tipográfica -->
+        <a href="#inicio" class="group flex flex-col leading-none focus:outline-none">
+          <span class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.22em] text-offwhite group-hover:text-bronze transition-colors">
+            VALENTE
+          </span>
+          <span class="text-[10px] tracking-[0.38em] text-bronze font-semibold mt-1 uppercase">
+            BARBER HOUSE
+          </span>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-warmgray">
+          <a href="#servicos" class="hover:text-offwhite transition-colors">Serviços</a>
+          <a href="#barbeiro" class="hover:text-offwhite transition-colors">O Barbeiro</a>
+          <a href="#experiencia" class="hover:text-offwhite transition-colors">Experiência</a>
+          <a href="#depoimentos" class="hover:text-offwhite transition-colors">Depoimentos</a>
+          <a href="#agendar" class="hover:text-offwhite transition-colors">Agendar</a>
+        </nav>
+
+        <!-- Botão CTA Desktop + Hambúrguer Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="#agendar"
+             class="hidden sm:inline-flex items-center gap-2 bg-bronze hover:bg-bronzeHover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-300 shadow-bronze hover:-translate-y-0.5">
+            <!-- Ícone WhatsApp SVG -->
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.491 1.339 5.012L2 22l5.109-1.34a9.972 9.972 0 0 0 4.922 1.298h.004c5.526 0 10.022-4.496 10.022-10.023C22.057 6.495 17.558 2 12.031 2zm5.845 14.236c-.246.693-1.434 1.326-1.992 1.408-.511.076-1.174.108-1.894-.121-.438-.139-1.001-.326-1.724-.638-3.034-1.31-5.015-4.37-5.166-4.572-.151-.202-1.232-1.64-1.232-3.128 0-1.488.78-2.219 1.057-2.521.277-.303.604-.378.805-.378.202 0 .403.002.579.011.186.009.435-.071.681.52.246.592.842 2.055.917 2.206.075.151.126.327.025.529-.101.202-.151.327-.302.504-.151.176-.318.394-.454.529-.151.151-.309.315-.133.618.176.303.784 1.293 1.684 2.094 1.157 1.031 2.132 1.351 2.434 1.502.303.151.479.126.655-.076.176-.202.755-.882.957-1.185.202-.303.403-.252.68-.151.277.101 1.763.831 2.065.983.303.151.504.227.579.353.076.126.076.731-.17 1.424z"/>
+            </svg>
+            <span>Agendar no WhatsApp</span>
+          </a>
+
+          <!-- Botão Menu Mobile -->
+          <button id="mobile-menu-btn"
+                  type="button"
+                  aria-label="Abrir menu"
+                  aria-expanded="false"
+                  class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-borderSubtle text-offwhite hover:border-bronze hover:text-bronze transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-graphite border-b border-borderSubtle px-4 pt-3 pb-6 space-y-2">
+      <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-offwhite hover:bg-graphiteLight hover:text-bronze transition-colors">Serviços & Valores</a>
+      <a href="#barbeiro" class="mobile-link block px-4 py-3 rounded-xl text-offwhite hover:bg-graphiteLight hover:text-bronze transition-colors">O Barbeiro</a>
+      <a href="#experiencia" class="mobile-link block px-4 py-3 rounded-xl text-offwhite hover:bg-graphiteLight hover:text-bronze transition-colors">Padrão de Atendimento</a>
+      <a href="#depoimentos" class="mobile-link block px-4 py-3 rounded-xl text-offwhite hover:bg-graphiteLight hover:text-bronze transition-colors">Depoimentos</a>
+      <a href="#agendar" class="mobile-link block px-4 py-3 rounded-xl bg-bronze text-obsidian font-semibold text-center mt-3">Agendar no WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden hero-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Coluna de Texto (Conversão) -->
+        <div class="lg:col-span-7 space-y-7 reveal visible">
+          <!-- Tag Superior -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-graphite border border-borderSubtle">
+            <span class="w-2 h-2 rounded-full bg-bronze animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-warmgray uppercase">
+              Atendimento com Hora Marcada • Zero Espera
+            </span>
+          </div>
+
+          <!-- Título Principal Editorial -->
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight text-offwhite">
+            Não é só um corte. <br />
+            <span class="text-bronze italic font-medium">É a sua presença.</span>
+          </h1>
+
+          <!-- Subtítulo Persuasivo -->
+          <p class="text-base sm:text-lg text-warmgray leading-relaxed max-w-2xl">
+            Corte sob medida guiado por visagismo masculino, acabamento preciso na navalha, ritual de toalha quente e pontualidade absoluta. Um espaço pensado para quem valoriza o próprio tempo e exige excelência nos detalhes.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#agendar"
+               class="inline-flex items-center justify-center gap-3 bg-whatsapp hover:bg-whatsappDark text-obsidian font-bold text-base px-8 py-4 rounded-2xl transition-all duration-300 shadow-lg shadow-whatsapp/20 hover:-translate-y-0.5">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.491 1.339 5.012L2 22l5.109-1.34a9.972 9.972 0 0 0 4.922 1.298h.004c5.526 0 10.022-4.496 10.022-10.023C22.057 6.495 17.558 2 12.031 2zm5.845 14.236c-.246.693-1.434 1.326-1.992 1.408-.511.076-1.174.108-1.894-.121-.438-.139-1.001-.326-1.724-.638-3.034-1.31-5.015-4.37-5.166-4.572-.151-.202-1.232-1.64-1.232-3.128 0-1.488.78-2.219 1.057-2.521.277-.303.604-.378.805-.378.202 0 .403.002.579.011.186.009.435-.071.681.52.246.592.842 2.055.917 2.206.075.151.126.327.025.529-.101.202-.151.327-.302.504-.151.176-.318.394-.454.529-.151.151-.309.315-.133.618.176.303.784 1.293 1.684 2.094 1.157 1.031 2.132 1.351 2.434 1.502.303.151.479.126.655-.076.176-.202.755-.882.957-1.185.202-.303.403-.252.68-.151.277.101 1.763.831 2.065.983.303.151.504.227.579.353.076.126.076.731-.17 1.424z"/>
+              </svg>
+              <span>Agendar no WhatsApp</span>
+            </a>
+
+            <a href="#servicos"
+               class="inline-flex items-center justify-center gap-2 bg-graphite hover:bg-graphiteLight border border-borderSubtle hover:border-bronze/60 text-offwhite font-semibold text-base px-8 py-4 rounded-2xl transition-all duration-300">
+              <span>Ver Serviços e Valores</span>
+              <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Visual (Foto Editorial Escura + Fallback Elegante) -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-borderSubtle bg-gradient-to-br from-graphite via-obsidian to-graphite shadow-card aspect-[4/5] sm:aspect-[4/4] lg:aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=85"
+              alt="Ambiente exclusivo da Valente Barber House com acabamento clássico em couro e iluminação quente"
+              class="w-full h-full object-cover object-center opacity-85 hover:scale-105 transition-transform duration-700"
+              onerror="this.style.display='none';"
+            />
+            <!-- Overlay gradiente para contraste luxuoso -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+
+            <!-- Card Flutuante Interno -->
+            <div class="absolute bottom-5 left-5 right-5 p-5 rounded-2xl bg-obsidian/85 backdrop-blur-md border border-borderSubtle/80">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.2em] text-bronze font-semibold">Mateus Valente</p>
+                  <p class="text-sm text-offwhite font-medium mt-0.5">Mestre Barbeiro & Visagista</p>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-whatsapp bg-whatsapp/10 border border-whatsapp/30 px-3 py-1 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-whatsapp"></span>
+                    Agenda Aberta
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Prova Social -->
+      <div class="mt-14 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="p-5 rounded-2xl bg-graphite border border-borderSubtle flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-bronze/10 border border-bronze/20 flex items-center justify-center text-bronze font-serif text-xl font-bold">★</div>
+          <div>
+            <p class="text-lg font-bold text-offwhite">4.9 / 5.0</p>
+            <p class="text-xs text-warmgray">420+ avaliações no Google</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-graphite border border-borderSubtle flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-bronze/10 border border-bronze/20 flex items-center justify-center text-bronze font-serif text-xl font-bold">11</div>
+          <div>
+            <p class="text-lg font-bold text-offwhite">11 Anos</p>
+            <p class="text-xs text-warmgray">De bancada e visagismo</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-graphite border border-borderSubtle flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-bronze/10 border border-bronze/20 flex items-center justify-center text-bronze text-lg">☕</div>
+          <div>
+            <p class="text-lg font-bold text-offwhite">Cortesia</p>
+            <p class="text-xs text-warmgray">Café expresso ou cerveja</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-graphite border border-borderSubtle flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-bronze/10 border border-bronze/20 flex items-center justify-center text-bronze text-lg">⏱</div>
+          <div>
+            <p class="text-lg font-bold text-offwhite">100% Marcado</p>
+            <p class="text-xs text-warmgray">Zero fila, pontualidade real</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SERVIÇOS & TABELA DE VALORES ==================== -->
+  <section id="servicos" class="py-20 lg:py-28 border-t border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-bronze font-semibold mb-3">Menu de Serviços</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-offwhite leading-tight">
+          Precisão técnica em cada detalhe.
+        </h2>
+        <p class="text-warmgray mt-4 text-base">
+          Escolha o serviço ideal abaixo. Ao clicar, ele já fica selecionado no nosso agendador inteligente para você finalizar no WhatsApp em segundos.
+        </p>
+      </div>
+
+      <!-- Grid de Serviços -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Serviço 1: Mais Procurado -->
+        <article class="reveal group relative p-7 rounded-3xl bg-graphite border border-bronze/40 hover:border-bronze transition-all duration-300 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-bronze/15 text-bronze border border-bronze/30">
+                Mais Procurado
+              </span>
+              <span class="text-xs text-warmgray font-medium">45 min</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite group-hover:text-bronze transition-colors">
+              Corte Visagista & Degradê
+            </h3>
+            <p class="text-sm text-warmgray mt-3 leading-relaxed">
+              Análise do formato do rosto e caimento natural dos fios. Inclui lavagem relaxante, finalização com pomada premium e acabamento impecável na navalha.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-borderSubtle flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-warmgray block">Investimento</span>
+              <span class="text-2xl font-bold text-offwhite">R$ 55</span>
+            </div>
+            <button type="button"
+                    onclick="selectServiceAndScroll('Corte Visagista & Degradê (R$ 55)')"
+                    class="px-5 py-3 rounded-xl bg-bronze hover:bg-bronzeHover text-obsidian font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5">
+              Escolher este serviço
+            </button>
+          </div>
+        </article>
+
+        <!-- Serviço 2: Melhor Escolha -->
+        <article class="reveal group relative p-7 rounded-3xl bg-gradient-to-b from-graphiteLight to-graphite border border-bronze hover:shadow-bronze transition-all duration-300 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-bronze text-obsidian">
+                Melhor Escolha
+              </span>
+              <span class="text-xs text-warmgray font-medium">75 min</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite group-hover:text-bronze transition-colors">
+              Combo Valente
+            </h3>
+            <p class="text-xs uppercase tracking-wider text-bronze font-medium mt-1">Corte + Barba + Sobrancelha</p>
+            <p class="text-sm text-warmgray mt-3 leading-relaxed">
+              A experiência completa da casa. Corte visagista, barba terapia com toalha quente e óleos essenciais, mais alinhamento natural de sobrancelha.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-borderSubtle flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-warmgray block">Economize R$ 20</span>
+              <span class="text-2xl font-bold text-offwhite">R$ 85</span>
+            </div>
+            <button type="button"
+                    onclick="selectServiceAndScroll('Combo Valente: Corte + Barba + Sobrancelha (R$ 85)')"
+                    class="px-5 py-3 rounded-xl bg-bronze hover:bg-bronzeHover text-obsidian font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5">
+              Escolher este serviço
+            </button>
+          </div>
+        </article>
+
+        <!-- Serviço 3 -->
+        <article class="reveal group relative p-7 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/60 transition-all duration-300 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-graphiteLight text-warmgray border border-borderSubtle">
+                Ritual Clássico
+              </span>
+              <span class="text-xs text-warmgray font-medium">35 min</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite group-hover:text-bronze transition-colors">
+              Barba Terapia c/ Toalha Quente
+            </h3>
+            <p class="text-sm text-warmgray mt-3 leading-relaxed">
+              Modelagem simétrica, vapor e toalha quente aromatizada para abrir os poros, espuma densa, navalha suave e pós-barba calmante.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-borderSubtle flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-warmgray block">Investimento</span>
+              <span class="text-2xl font-bold text-offwhite">R$ 40</span>
+            </div>
+            <button type="button"
+                    onclick="selectServiceAndScroll('Barba Terapia c/ Toalha Quente (R$ 40)')"
+                    class="px-5 py-3 rounded-xl bg-graphiteLight hover:bg-bronze text-offwhite hover:text-obsidian border border-borderSubtle hover:border-bronze font-semibold text-sm transition-all duration-200">
+              Escolher este serviço
+            </button>
+          </div>
+        </article>
+
+        <!-- Serviço 4 -->
+        <article class="reveal group relative p-7 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/60 transition-all duration-300 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-graphiteLight text-warmgray border border-borderSubtle">
+                Manutenção Rápida
+              </span>
+              <span class="text-xs text-warmgray font-medium">15 min</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite group-hover:text-bronze transition-colors">
+              Acabamento & Navalha
+            </h3>
+            <p class="text-sm text-warmgray mt-3 leading-relaxed">
+              Ideal para manter o visual alinhado entre um corte e outro. Limpeza de nuca, contornos das orelhas e alinhamento das costeletas.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-borderSubtle flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-warmgray block">Investimento</span>
+              <span class="text-2xl font-bold text-offwhite">R$ 20</span>
+            </div>
+            <button type="button"
+                    onclick="selectServiceAndScroll('Acabamento & Navalha (R$ 20)')"
+                    class="px-5 py-3 rounded-xl bg-graphiteLight hover:bg-bronze text-offwhite hover:text-obsidian border border-borderSubtle hover:border-bronze font-semibold text-sm transition-all duration-200">
+              Escolher este serviço
+            </button>
+          </div>
+        </article>
+
+        <!-- Serviço 5 -->
+        <article class="reveal group relative p-7 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/60 transition-all duration-300 flex flex-col justify-between shadow-card md:col-span-2 lg:col-span-2">
+          <div class="lg:flex lg:items-start lg:justify-between lg:gap-8">
+            <div class="lg:max-w-xl">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-graphiteLight text-warmgray border border-borderSubtle">
+                  Visual Natural
+                </span>
+                <span class="text-xs text-warmgray font-medium">30 min</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-offwhite group-hover:text-bronze transition-colors">
+                Camuflagem de Fios Brancos
+              </h3>
+              <p class="text-sm text-warmgray mt-3 leading-relaxed">
+                Tonalização masculina sem amônia que suaviza os fios brancos com aspecto 100% natural, sem deixar marcação artificial na raiz conforme o cabelo cresce.
+              </p>
+            </div>
+            <div class="mt-8 lg:mt-0 lg:self-end pt-6 lg:pt-0 border-t lg:border-t-0 border-borderSubtle flex items-center justify-between lg:flex-col lg:items-end gap-4 shrink-0">
+              <div class="lg:text-right">
+                <span class="text-xs text-warmgray block">Investimento</span>
+                <span class="text-2xl font-bold text-offwhite">R$ 50</span>
+              </div>
+              <button type="button"
+                      onclick="selectServiceAndScroll('Camuflagem de Fios Brancos (R$ 50)')"
+                      class="px-5 py-3 rounded-xl bg-graphiteLight hover:bg-bronze text-offwhite hover:text-obsidian border border-borderSubtle hover:border-bronze font-semibold text-sm transition-all duration-200">
+                Escolher este serviço
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. A HISTÓRIA DO BARBEIRO & FILOSOFIA ==================== -->
+  <section id="barbeiro" class="py-20 lg:py-28 bg-graphite/40 border-t border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Retrato Editorial do Barbeiro -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-borderSubtle bg-gradient-to-br from-graphiteLight to-obsidian aspect-[4/5] shadow-card">
+            <img
+              src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85"
+              alt="Mateus Valente — Mestre Barbeiro e Visagista trabalhando com precisão"
+              class="w-full h-full object-cover object-center opacity-90"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <p class="text-xs uppercase tracking-[0.25em] text-bronze font-semibold">Fundador & Visagista</p>
+              <p class="font-serif text-3xl font-semibold text-offwhite mt-1">Mateus Valente</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- História Editorial -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <p class="text-xs uppercase tracking-[0.28em] text-bronze font-semibold">Quem cuida da sua imagem</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-offwhite leading-tight">
+            Da garagem do avô à barbearia feita sem pressa.
+          </h2>
+
+          <div class="space-y-4 text-warmgray text-base leading-relaxed">
+            <p>
+              A história do <strong class="text-offwhite font-semibold">Mateus Valente</strong> com a tesoura começou cedo, aos 19 anos, cortando o cabelo de amigos e vizinhos na garagem do seu avô com uma cadeira reformada e muita obsessão por acabamento limpo.
+            </p>
+            <p>
+              Ao longo de <strong class="text-offwhite font-semibold">11 anos de bancada</strong>, Mateus se especializou em visagismo masculino e barbearia clássica italiana. Depois de passar por grandes salões e ver clientes sendo atendidos no piloto automático, com filas intermináveis e cortes padronizados, ele decidiu criar a <strong class="text-offwhite font-semibold">Valente Barber House</strong>.
+            </p>
+            <p>
+              Aqui, o propósito é simples: devolver o respeito ao tempo do cliente e entregar um corte que valoriza o seu rosto, funciona no seu dia a dia e mantém o caimento mesmo semanas depois.
+            </p>
+          </div>
+
+          <!-- Citação Assinada -->
+          <blockquote class="p-6 rounded-2xl bg-graphite border-l-4 border-bronze mt-6">
+            <p class="font-serif italic text-xl sm:text-2xl text-offwhite leading-snug">
+              “Um bom corte não é o que parece bonito só na foto da barbearia. É o que você acorda na terça-feira de manhã, olha no espelho e sente confiança imediata.”
+            </p>
+            <footer class="mt-3 text-xs uppercase tracking-[0.2em] text-bronze font-semibold">
+              — Mateus Valente
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Bloco: Nosso Padrão de Atendimento -->
+      <div id="experiencia" class="mt-20 lg:mt-28 pt-16 border-t border-borderSubtle/60">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs uppercase tracking-[0.28em] text-bronze font-semibold mb-3">Filosofia de Atendimento</p>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-offwhite">
+            Nosso Padrão de Atendimento
+          </h3>
+          <p class="text-warmgray mt-3 text-sm sm:text-base">
+            Cada etapa foi desenhada para que a sua visita seja o melhor momento da semana.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="reveal p-6 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-3xl text-bronze font-bold">01</span>
+            <h4 class="text-lg font-semibold text-offwhite mt-4">Diagnóstico de 5 Minutos</h4>
+            <p class="text-sm text-warmgray mt-2 leading-relaxed">
+              Antes de ligar a máquina, analisamos o formato do seu rosto, redemoinhos, textura do fio e sua rotina para alinhar o corte perfeito.
+            </p>
+          </div>
+
+          <div class="reveal p-6 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-3xl text-bronze font-bold">02</span>
+            <h4 class="text-lg font-semibold text-offwhite mt-4">Ritual da Toalha Quente</h4>
+            <p class="text-sm text-warmgray mt-2 leading-relaxed">
+              Lavagem inclusa, toalha quente aromatizada e finalização sem pressa. Você sai pronto para qualquer reunião ou evento.
+            </p>
+          </div>
+
+          <div class="reveal p-6 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-3xl text-bronze font-bold">03</span>
+            <h4 class="text-lg font-semibold text-offwhite mt-4">Pontualidade Rigorosa</h4>
+            <p class="text-sm text-warmgray mt-2 leading-relaxed">
+              Seu horário é exclusivamente seu. Nada de ficar 40 minutos esperando no sofá ou ser atendido às pressas.
+            </p>
+          </div>
+
+          <div class="reveal p-6 rounded-3xl bg-graphite border border-borderSubtle hover:border-bronze/50 transition-colors">
+            <span class="font-serif text-3xl text-bronze font-bold">04</span>
+            <h4 class="text-lg font-semibold text-offwhite mt-4">Hospitalidade Real</h4>
+            <p class="text-sm text-warmgray mt-2 leading-relaxed">
+              Café expresso moído na hora, água com gás ou cerveja artesanal gelada por conta da casa, em um ambiente climatizado e reservado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. AGENDADOR INTELIGENTE PARA WHATSAPP ==================== -->
+  <section id="agendar" class="py-20 lg:py-28 border-t border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-bronze font-semibold mb-3">Agendamento Direto</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-offwhite leading-tight">
+          Reserve seu horário em 30 segundos.
+        </h2>
+        <p class="text-warmgray mt-3 text-base">
+          Monte seu atendimento abaixo e envie a mensagem pronta direto para o WhatsApp do Mateus. Sem cadastros chatos, sem aplicativos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulário Interativo (Passos 1 a 4) -->
+        <div class="lg:col-span-7 space-y-8 p-6 sm:p-8 rounded-3xl bg-graphite border border-borderSubtle shadow-card reveal">
+          <!-- Passo 1: Serviço -->
+          <div>
+            <label class="flex items-center gap-2 text-sm font-semibold text-offwhite mb-4">
+              <span class="w-6 h-6 rounded-full bg-bronze text-obsidian text-xs font-bold flex items-center justify-center">1</span>
+              Escolha o Serviço
+            </label>
+            <div id="service-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Botões gerados/controlados via JS -->
+            </div>
+          </div>
+
+          <!-- Passo 2: Dia -->
+          <div>
+            <label class="flex items-center gap-2 text-sm font-semibold text-offwhite mb-4">
+              <span class="w-6 h-6 rounded-full bg-bronze text-obsidian text-xs font-bold flex items-center justify-center">2</span>
+              Escolha o Dia
+            </label>
+            <div class="flex flex-wrap gap-2.5 mb-3" id="day-quick-buttons">
+              <button type="button" data-day="Hoje" class="day-chip px-4 py-2.5 rounded-xl text-sm font-medium border border-borderSubtle bg-obsidian text-warmgray hover:border-bronze transition-all">Hoje</button>
+              <button type="button" data-day="Amanhã" class="day-chip px-4 py-2.5 rounded-xl text-sm font-medium border border-borderSubtle bg-obsidian text-warmgray hover:border-bronze transition-all">Amanhã</button>
+              <button type="button" data-day="Sexta-feira" class="day-chip px-4 py-2.5 rounded-xl text-sm font-medium border border-borderSubtle bg-obsidian text-warmgray hover:border-bronze transition-all">Sexta</button>
+              <button type="button" data-day="Sábado" class="day-chip px-4 py-2.5 rounded-xl text-sm font-medium border border-borderSubtle bg-obsidian text-warmgray hover:border-bronze transition-all">Sábado</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-warmgray">Ou escolha outra data:</span>
+              <input id="custom-date"
+                     type="date"
+                     class="bg-obsidian border border-borderSubtle focus:border-bronze rounded-xl px-3.5 py-2 text-sm text-offwhite outline-none transition-colors" />
+            </div>
+          </div>
+
+          <!-- Passo 3: Horário -->
+          <div>
+            <label class="flex items-center gap-2 text-sm font-semibold text-offwhite mb-4">
+              <span class="w-6 h-6 rounded-full bg-bronze text-obsidian text-xs font-bold flex items-center justify-center">3</span>
+              Escolha o Horário Preferido
+            </label>
+            <div id="time-options" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+              <!-- Chips de horário -->
+            </div>
+          </div>
+
+          <!-- Passo 4: Nome e Observação -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="client-name" class="flex items-center gap-2 text-sm font-semibold text-offwhite mb-2.5">
+                <span class="w-6 h-6 rounded-full bg-bronze text-obsidian text-xs font-bold flex items-center justify-center">4</span>
+                Seu Nome
+              </label>
+              <input id="client-name"
+                     type="text"
+                     placeholder="Ex: Rafael Costa"
+                     class="w-full bg-obsidian border border-borderSubtle focus:border-bronze rounded-xl px-4 py-3 text-sm text-offwhite placeholder-warmgray/60 outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label for="client-note" class="block text-sm font-semibold text-offwhite mb-2.5 sm:pt-0.5">
+                Observação <span class="text-xs text-warmgray font-normal">(opcional)</span>
+              </label>
+              <input id="client-note"
+                     type="text"
+                     placeholder="Ex: Quero manter o topo mais cheio"
+                     class="w-full bg-obsidian border border-borderSubtle focus:border-bronze rounded-xl px-4 py-3 text-sm text-offwhite placeholder-warmgray/60 outline-none transition-colors" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de Resumo ao Vivo + Botões de Envio -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-graphiteLight to-graphite border border-bronze/40 shadow-card reveal">
+          <div class="flex items-center justify-between pb-5 border-b border-borderSubtle">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-bronze font-semibold">Prévia do WhatsApp</p>
+              <h3 class="font-serif text-2xl font-semibold text-offwhite mt-0.5">Resumo do Agendamento</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-whatsapp/15 border border-whatsapp/30 flex items-center justify-center text-whatsapp">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.491 1.339 5.012L2 22l5.109-1.34a9.972 9.972 0 0 0 4.922 1.298h.004c5.526 0 10.022-4.496 10.022-10.023C22.057 6.495 17.558 2 12.031 2zm5.845 14.236c-.246.693-1.434 1.326-1.992 1.408-.511.076-1.174.108-1.894-.121-.438-.139-1.001-.326-1.724-.638-3.034-1.31-5.015-4.37-5.166-4.572-.151-.202-1.232-1.64-1.232-3.128 0-1.488.78-2.219 1.057-2.521.277-.303.604-.378.805-.378.202 0 .403.002.579.011.186.009.435-.071.681.52.246.592.842 2.055.917 2.206.075.151.126.327.025.529-.101.202-.151.327-.302.504-.151.176-.318.394-.454.529-.151.151-.309.315-.133.618.176.303.784 1.293 1.684 2.094 1.157 1.031 2.132 1.351 2.434 1.502.303.151.479.126.655-.076.176-.202.755-.882.957-1.185.202-.303.403-.252.68-.151.277.101 1.763.831 2.065.983.303.151.504.227.579.353.076.126.076.731-.17 1.424z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Balão simulando mensagem do WhatsApp -->
+          <div class="my-6 p-5 rounded-2xl bg-obsidian border border-borderSubtle font-sans text-sm text-offwhite/90 whitespace-pre-line leading-relaxed" id="whatsapp-preview">
+            <!-- Preenchido dinamicamente via JS -->
+          </div>
+
+          <!-- Botões de Conversão -->
+          <div class="space-y-3">
+            <button type="button"
+                    id="btn-send-whatsapp"
+                    class="w-full inline-flex items-center justify-center gap-3 bg-whatsapp hover:bg-whatsappDark text-obsidian font-bold text-base px-6 py-4 rounded-2xl transition-all duration-300 shadow-lg shadow-whatsapp/20 hover:-translate-y-0.5">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.491 1.339 5.012L2 22l5.109-1.34a9.972 9.972 0 0 0 4.922 1.298h.004c5.526 0 10.022-4.496 10.022-10.023C22.057 6.495 17.558 2 12.031 2zm5.845 14.236c-.246.693-1.434 1.326-1.992 1.408-.511.076-1.174.108-1.894-.121-.438-.139-1.001-.326-1.724-.638-3.034-1.31-5.015-4.37-5.166-4.572-.151-.202-1.232-1.64-1.232-3.128 0-1.488.78-2.219 1.057-2.521.277-.303.604-.378.805-.378.202 0 .403.002.579.011.186.009.435-.071.681.52.246.592.842 2.055.917 2.206.075.151.126.327.025.529-.101.202-.151.327-.302.504-.151.176-.318.394-.454.529-.151.151-.309.315-.133.618.176.303.784 1.293 1.684 2.094 1.157 1.031 2.132 1.351 2.434 1.502.303.151.479.126.655-.076.176-.202.755-.882.957-1.185.202-.303.403-.252.68-.151.277.101 1.763.831 2.065.983.303.151.504.227.579.353.076.126.076.731-.17 1.424z"/>
+              </svg>
+              <span>Confirmar e Chamar no WhatsApp</span>
+            </button>
+
+            <button type="button"
+                    id="btn-copy-message"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-graphiteLight border border-borderSubtle hover:border-bronze/60 text-offwhite font-medium text-sm px-6 py-3.5 rounded-2xl transition-all">
+              <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-btn-text">Copiar Mensagem</span>
+            </button>
+          </div>
+
+          <p class="text-xs text-warmgray text-center mt-4">
+            Resposta rápida em horário comercial (Terça a Sábado, 09h às 20h).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DEPOIMENTOS ==================== -->
+  <section id="depoimentos" class="py-20 lg:py-28 bg-graphite/40 border-t border-borderSubtle/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-bronze font-semibold mb-3">Avaliações Reais</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-offwhite">
+          Quem conhece, não troca.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Depoimento 1 -->
+        <article class="reveal p-7 rounded-3xl bg-graphite border border-borderSubtle flex flex-col justify-between">
+          <div>
+            <div class="text-bronze text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="text-offwhite/90 text-sm sm:text-base leading-relaxed">
+              “O Mateus tem uma mão absurda. Ele olhou o formato do meu rosto, sugeriu ajustar a altura do degradê e o resultado ficou muito melhor do que eu costumava fazer. Sem contar que marquei pelo WhatsApp em 1 minuto e fui atendido no minuto exato.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-borderSubtle flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-bronze/15 border border-bronze/30 flex items-center justify-center text-bronze font-bold text-sm">GM</div>
+            <div>
+              <p class="text-sm font-semibold text-offwhite">Gabriel Mendes</p>
+              <p class="text-xs text-warmgray">Cliente há 3 anos • Combo Valente</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Depoimento 2 -->
+        <article class="reveal p-7 rounded-3xl bg-graphite border border-borderSubtle flex flex-col justify-between">
+          <div>
+            <div class="text-bronze text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="text-offwhite/90 text-sm sm:text-base leading-relaxed">
+              “Eu odiava ir em barbearia e ficar 1 hora esperando mesmo com horário. Na Valente Barber House você chega, toma um expresso de primeira, bate um papo bom e sai com a barba feita na toalha quente impecável. Padrão de outro nível.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-borderSubtle flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-bronze/15 border border-bronze/30 flex items-center justify-center text-bronze font-bold text-sm">LR</div>
+            <div>
+              <p class="text-sm font-semibold text-offwhite">Lucas Ribeiro</p>
+              <p class="text-xs text-warmgray">Cliente há 2 anos • Corte + Barba</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Depoimento 3 -->
+        <article class="reveal p-7 rounded-3xl bg-graphite border border-borderSubtle flex flex-col justify-between">
+          <div>
+            <div class="text-bronze text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="text-offwhite/90 text-sm sm:text-base leading-relaxed">
+              “Fiz o Combo Valente antes do meu casamento e virei cliente fixo. O capricho no acabamento da navalha e o cuidado de não ter pressa fazem toda a diferença. Recomendo de olhos fechados.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-borderSubtle flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-bronze/15 border border-bronze/30 flex items-center justify-center text-bronze font-bold text-sm">FT</div>
+            <div>
+              <p class="text-sm font-semibold text-offwhite">Felipe Tavares</p>
+              <p class="text-xs text-warmgray">Cliente há 1 ano • Corte Visagista</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. PERGUNTAS FREQUENTES (ACCORDION) ==================== -->
+  <section id="faq" class="py-20 lg:py-28 border-t border-borderSubtle/60">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-bronze font-semibold mb-3">Dúvidas Comuns</p>
+        <h2 class="font-serif text-4xl font-semibold text-offwhite">Perguntas Frequentes</h2>
+      </div>
+
+      <div class="space-y-4 reveal" id="faq-list">
+        <!-- Item 1 -->
+        <div class="faq-item rounded-2xl bg-graphite border border-borderSubtle overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-semibold text-offwhite text-base">Como funciona o agendamento?</span>
+            <span class="faq-icon text-2xl text-warmgray transition-transform duration-300 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-warmgray leading-relaxed">
+              Basta escolher o serviço, o dia e o horário no nosso agendador acima e clicar em "Confirmar e Chamar no WhatsApp". O Mateus confirma o seu horário em instantes e deixa sua cadeira reservada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item rounded-2xl bg-graphite border border-borderSubtle overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-semibold text-offwhite text-base">Quais formas de pagamento são aceitas?</span>
+            <span class="faq-icon text-2xl text-warmgray transition-transform duration-300 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-warmgray leading-relaxed">
+              Aceitamos Pix, cartões de crédito e débito (todas as bandeiras principais) e dinheiro. O pagamento é feito apenas presencialmente após o atendimento.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item rounded-2xl bg-graphite border border-borderSubtle overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-semibold text-offwhite text-base">Posso remarcar se surgir um imprevisto?</span>
+            <span class="faq-icon text-2xl text-warmgray transition-transform duration-300 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-warmgray leading-relaxed">
+              Com certeza. Pedimos apenas que nos avise pelo WhatsApp com pelo menos 2 horas de antecedência para que possamos liberar a vaga para outro cliente e encaixar um novo horário para você.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item rounded-2xl bg-graphite border border-borderSubtle overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-semibold text-offwhite text-base">Atende sem horário marcado?</span>
+            <span class="faq-icon text-2xl text-warmgray transition-transform duration-300 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-warmgray leading-relaxed">
+              Trabalhamos 100% com hora marcada justamente para garantir zero espera e atendimento sem pressa. Porém, se precisar para o mesmo dia, chame no WhatsApp que verificamos encaixes na hora!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. RODAPÉ COMPLETO ==================== -->
+  <footer class="bg-graphite border-t border-borderSubtle pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-borderSubtle">
+        <!-- Marca -->
+        <div>
+          <a href="#inicio" class="inline-flex flex-col leading-none">
+            <span class="font-serif text-3xl font-bold tracking-[0.22em] text-offwhite">VALENTE</span>
+            <span class="text-[10px] tracking-[0.38em] text-bronze font-semibold mt-1 uppercase">BARBER HOUSE</span>
+          </a>
+          <p class="text-sm text-warmgray mt-4 leading-relaxed max-w-xs">
+            Barbearia visagista de alto padrão comandada por Mateus Valente. Cortes sob medida, toalha quente e pontualidade absoluta.
+          </p>
+        </div>
+
+        <!-- Endereço & Horários -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-bronze font-semibold mb-4">Localização & Horários</h4>
+          <p class="text-sm text-offwhite font-medium">Rua Henrique Lage, 842 — Sala 04</p>
+          <p class="text-sm text-warmgray">Centro • Estacionamento conveniado</p>
+          <div class="mt-4 text-sm text-warmgray space-y-1">
+            <p><strong class="text-offwhite font-medium">Terça a Sábado:</strong> 09h às 20h</p>
+            <p><strong class="text-offwhite font-medium">Domingo e Segunda:</strong> Fechado</p>
+          </div>
+        </div>
+
+        <!-- Contato Direto -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-bronze font-semibold mb-4">Atendimento Direto</h4>
+          <p class="text-sm text-warmgray mb-5">
+            Prefere falar direto agora? Chame no WhatsApp e garanta seu horário.
+          </p>
+          <a href="#agendar"
+             class="inline-flex items-center gap-2.5 bg-bronze hover:bg-bronzeHover text-obsidian font-semibold text-sm px-6 py-3.5 rounded-xl transition-all">
+            <span>Agendar no WhatsApp</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmgray">
+        <p>© 2026 Valente Barber House. Todos os direitos reservados.</p>
+        <p>Feito para quem valoriza presença e pontualidade.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÃO FLUTUANTE DO WHATSAPP ==================== -->
+  <div class="fixed bottom-6 right-6 z-40 group flex items-center gap-3">
+    <span class="hidden sm:inline-block opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-graphite border border-borderSubtle text-offwhite text-xs font-semibold px-3.5 py-2 rounded-xl shadow-lg pointer-events-none">
+      Agendar agora
+    </span>
+    <a href="#agendar"
+       aria-label="Agendar no WhatsApp"
+       class="w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsappDark text-obsidian flex items-center justify-center shadow-lg shadow-whatsapp/30 hover:scale-105 transition-all duration-300">
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.491 1.339 5.012L2 22l5.109-1.34a9.972 9.972 0 0 0 4.922 1.298h.004c5.526 0 10.022-4.496 10.022-10.023C22.057 6.495 17.558 2 12.031 2zm5.845 14.236c-.246.693-1.434 1.326-1.992 1.408-.511.076-1.174.108-1.894-.121-.438-.139-1.001-.326-1.724-.638-3.034-1.31-5.015-4.37-5.166-4.572-.151-.202-1.232-1.64-1.232-3.128 0-1.488.78-2.219 1.057-2.521.277-.303.604-.378.805-.378.202 0 .403.002.579.011.186.009.435-.071.681.52.246.592.842 2.055.917 2.206.075.151.126.327.025.529-.101.202-.151.327-.302.504-.151.176-.318.394-.454.529-.151.151-.309.315-.133.618.176.303.784 1.293 1.684 2.094 1.157 1.031 2.132 1.351 2.434 1.502.303.151.479.126.655-.076.176-.202.755-.882.957-1.185.202-.303.403-.252.68-.151.277.101 1.763.831 2.065.983.303.151.504.227.579.353.076.126.076.731-.17 1.424z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Toast de Feedback Visual (Substitui alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-all duration-300 bg-graphiteLight border border-bronze text-offwhite text-sm font-medium px-5 py-3 rounded-2xl shadow-xl">
+    Mensagem copiada com sucesso!
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+  <script>
+    // Número de WhatsApp da Barbearia (substitua pelo número real com DDI + DDD)
+    const WHATSAPP_NUMBER = '5548999999999';
+
+    // Lista de Serviços sincronizada com a seção de valores
+    const SERVICES = [
+      { label: 'Corte Visagista & Degradê (R$ 55)', short: 'Corte Visagista & Degradê', price: 'R$ 55' },
+      { label: 'Combo Valente: Corte + Barba + Sobrancelha (R$ 85)', short: 'Combo Valente (Completo)', price: 'R$ 85' },
+      { label: 'Barba Terapia c/ Toalha Quente (R$ 40)', short: 'Barba Terapia', price: 'R$ 40' },
+      { label: 'Acabamento & Navalha (R$ 20)', short: 'Acabamento & Navalha', price: 'R$ 20' },
+      { label: 'Camuflagem de Fios Brancos (R$ 50)', short: 'Camuflagem de Fios', price: 'R$ 50' },
+    ];
+
+    // Horários disponíveis
+    const TIMES = ['09:00', '10:30', '13:30', '15:00', '16:30', '18:00', '19:30'];
+
+    // Estado do Agendador
+    const bookingState = {
+      service: SERVICES[0].label,
+      day: 'Hoje',
+      time: '15:00',
+      name: '',
+      note: ''
+    };
+
+    // Elementos do DOM
+    const serviceContainer = document.getElementById('service-options');
+    const timeContainer = document.getElementById('time-options');
+    const dayButtons = document.querySelectorAll('.day-chip');
+    const customDateInput = document.getElementById('custom-date');
+    const nameInput = document.getElementById('client-name');
+    const noteInput = document.getElementById('client-note');
+    const previewEl = document.getElementById('whatsapp-preview');
+    const sendBtn = document.getElementById('btn-send-whatsapp');
+    const copyBtn = document.getElementById('btn-copy-message');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    const toastEl = document.getElementById('toast');
+
+    // Renderiza os cards de serviço no agendador
+    function renderServiceOptions() {
+      serviceContainer.innerHTML = '';
+      SERVICES.forEach((srv) => {
+        const isSelected = bookingState.service === srv.label;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `text-left p-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-2 ${
+          isSelected
+            ? 'bg-bronze/15 border-bronze text-offwhite'
+            : 'bg-obsidian border-borderSubtle text-warmgray hover:border-bronze/50 hover:text-offwhite'
+        }`;
+        btn.innerHTML = `
+          <span class="text-sm font-medium leading-snug">${srv.short}</span>
+          <span class="text-xs font-bold shrink-0 ${isSelected ? 'text-bronze' : 'text-warmgray'}">${srv.price}</span>
+        `;
+        btn.addEventListener('click', () => {
+          bookingState.service = srv.label;
+          renderServiceOptions();
+          updatePreview();
+        });
+        serviceContainer.appendChild(btn);
+      });
+    }
+
+    // Renderiza os chips de horário
+    function renderTimeOptions() {
+      timeContainer.innerHTML = '';
+      TIMES.forEach((time) => {
+        const isSelected = bookingState.time === time;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = time;
+        btn.className = `py-2.5 px-3 rounded-xl text-sm font-semibold border transition-all duration-200 ${
+          isSelected
+            ? 'bg-bronze text-obsidian border-bronze'
+            : 'bg-obsidian border-borderSubtle text-warmgray hover:border-bronze/60 hover:text-offwhite'
+        }`;
+        btn.addEventListener('click', () => {
+          bookingState.time = time;
+          renderTimeOptions();
+          updatePreview();
+        });
+        timeContainer.appendChild(btn);
+      });
+    }
+
+    // Atualiza visual dos botões rápidos de dia
+    function updateDayChips() {
+      dayButtons.forEach((btn) => {
+        const isSelected = btn.dataset.day === bookingState.day;
+        btn.className = `day-chip px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${
+          isSelected
+            ? 'bg-bronze text-obsidian border-bronze font-semibold'
+            : 'border-borderSubtle bg-obsidian text-warmgray hover:border-bronze/60 hover:text-offwhite'
+        }`;
+      });
+    }
+
+    // Monta o texto da mensagem do WhatsApp
+    function buildWhatsAppMessage() {
+      const clientName = bookingState.name.trim() || 'um cliente';
+      let msg = `Olá, Mateus! Tudo bem? 👋\n`;
+      msg += `Gostaria de agendar um horário na *Valente Barber House*:\n\n`;
+      msg += `✂️ *Serviço:* ${bookingState.service}\n`;
+      msg += `📅 *Dia:* ${bookingState.day}\n`;
+      msg += `⏰ *Horário:* ${bookingState.time}\n`;
+      msg += `👤 *Nome:* ${clientName}\n`;
+      if (bookingState.note.trim()) {
+        msg += `📝 *Obs:* ${bookingState.note.trim()}\n`;
+      }
+      msg += `\nPode confirmar se esse horário está disponível?`;
+      return msg;
+    }
+
+    // Atualiza a prévia em tempo real
+    function updatePreview() {
+      previewEl.textContent = buildWhatsAppMessage();
+    }
+
+    // Função global chamada pelos botões da seção de Serviços
+    window.selectServiceAndScroll = function (serviceLabel) {
+      bookingState.service = serviceLabel;
+      renderServiceOptions();
+      updatePreview();
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+      showToast('Serviço selecionado! Escolha o dia e horário.');
+    };
+
+    // Eventos dos dias rápidos
+    dayButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bookingState.day = btn.dataset.day;
+        customDateInput.value = '';
+        updateDayChips();
+        updatePreview();
+      });
+    });
+
+    // Evento do seletor de data personalizado
+    customDateInput.addEventListener('change', (e) => {
+      if (e.target.value) {
+        const [year, month, day] = e.target.value.split('-');
+        bookingState.day = `${day}/${month}/${year}`;
+        updateDayChips();
+        updatePreview();
+      }
+    });
+
+    // Eventos dos inputs de texto
+    nameInput.addEventListener('input', (e) => {
+      bookingState.name = e.target.value;
+      updatePreview();
+    });
+    noteInput.addEventListener('input', (e) => {
+      bookingState.note = e.target.value;
+      updatePreview();
+    });
+
+    // Enviar para o WhatsApp
+    sendBtn.addEventListener('click', () => {
+      const text = encodeURIComponent(buildWhatsAppMessage());
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Copiar mensagem com document.execCommand('copy') para compatibilidade total
+    copyBtn.addEventListener('click', () => {
+      const message = buildWhatsAppMessage();
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = message;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        copyBtnText.textContent = 'Mensagem Copiada!';
+        showToast('Mensagem copiada! Agora é só colar no WhatsApp.');
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copiar Mensagem';
+        }, 2500);
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    });
+
+    // Toast visual discreto
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'pointer-events-none');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Accordion FAQ
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Animações suaves ao rolar (Intersection Observer)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Inicialização
+    renderServiceOptions();
+    renderTimeOptions();
+    updateDayChips();
+    updatePreview();
+  </script>
+</body>
+</html>
